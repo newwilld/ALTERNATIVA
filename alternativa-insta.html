@@ -427,26 +427,18 @@ document.addEventListener("input", function(e){
 document.addEventListener("focusout", function(e){
   if(e.target.isContentEditable) salvar();
 });
-/* Link da bio clicável: no modo visualização abre em nova aba; no modo edição o toque edita o texto (Ctrl/Cmd+clique ou clique duplo abre). */
+/* Link da bio: qualquer texto definido redireciona para o site da Alternativa. No modo edição o toque edita o texto (Ctrl/Cmd+clique ou clique duplo abre o site). */
+const URL_LINK_BIO = "https://newwilld.github.io/ALTERNATIVA/site-alternativa-fachadas.html";
 document.getElementById("linkPerfil").addEventListener("click", function(e){
   const el = e.currentTarget;
   const editando = el.isContentEditable;
   if(editando && !e.ctrlKey && !e.metaKey) return;
-  let url = el.textContent.trim().replace(/\s+/g, "");
-  if(!url || !url.includes(".")) return;
-  if(url.startsWith("//")) url = "https:" + url;
-  else if(!/^(https?:\/\/|mailto:|tel:)/i.test(url)) url = "https://" + url;
   e.preventDefault();
-  window.open(url, "_blank", "noopener");
+  window.open(URL_LINK_BIO, "_blank", "noopener");
 });
 document.getElementById("linkPerfil").addEventListener("dblclick", function(e){
-  const el = e.currentTarget;
-  let url = el.textContent.trim().replace(/\s+/g, "");
-  if(!url || !url.includes(".")) return;
-  if(url.startsWith("//")) url = "https:" + url;
-  else if(!/^(https?:\/\/|mailto:|tel:)/i.test(url)) url = "https://" + url;
   e.preventDefault();
-  window.open(url, "_blank", "noopener");
+  window.open(URL_LINK_BIO, "_blank", "noopener");
 });
 const agora = new Date();
 document.getElementById("relogio").textContent = agora.getHours() + ":" + String(agora.getMinutes()).padStart(2, "0");
