@@ -427,6 +427,27 @@ document.addEventListener("input", function(e){
 document.addEventListener("focusout", function(e){
   if(e.target.isContentEditable) salvar();
 });
+/* Link da bio clicável: no modo visualização abre em nova aba; no modo edição o toque edita o texto (Ctrl/Cmd+clique ou clique duplo abre). */
+document.getElementById("linkPerfil").addEventListener("click", function(e){
+  const el = e.currentTarget;
+  const editando = el.isContentEditable;
+  if(editando && !e.ctrlKey && !e.metaKey) return;
+  let url = el.textContent.trim().replace(/\s+/g, "");
+  if(!url || !url.includes(".")) return;
+  if(url.startsWith("//")) url = "https:" + url;
+  else if(!/^(https?:\/\/|mailto:|tel:)/i.test(url)) url = "https://" + url;
+  e.preventDefault();
+  window.open(url, "_blank", "noopener");
+});
+document.getElementById("linkPerfil").addEventListener("dblclick", function(e){
+  const el = e.currentTarget;
+  let url = el.textContent.trim().replace(/\s+/g, "");
+  if(!url || !url.includes(".")) return;
+  if(url.startsWith("//")) url = "https:" + url;
+  else if(!/^(https?:\/\/|mailto:|tel:)/i.test(url)) url = "https://" + url;
+  e.preventDefault();
+  window.open(url, "_blank", "noopener");
+});
 const agora = new Date();
 document.getElementById("relogio").textContent = agora.getHours() + ":" + String(agora.getMinutes()).padStart(2, "0");
 /* Mostra primeiro a cópia deste aparelho, depois o banco manda a versão oficial. */
@@ -457,6 +478,34 @@ try{
 }catch(e){
   mostrarStatus("Não consegui iniciar o Firebase. Confira a internet, o arquivo precisa carregar o SDK do Google. (" + e.message + ")", "erro");
 }
+</script>
+
+<style>
+body.modo-visualizacao .titulo,body.modo-visualizacao .subtitulo,body.modo-visualizacao .status-firebase{display:none!important}
+body.modo-visualizacao .ferramentas{display:none!important}
+body.modo-visualizacao .vazio .mais,body.modo-visualizacao .vazio small{display:none!important}
+body.modo-visualizacao [contenteditable]{outline:none!important;box-shadow:none!important;background:transparent!important}
+body.modo-visualizacao .bio .link{cursor:pointer}
+</style>
+<script>
+(function(){
+  var params=new URLSearchParams(location.search);
+  var podeEditar=params.get("editar")==="1"||location.hash==="#editar";
+  if(podeEditar) return;
+  document.body.classList.add("modo-visualizacao");
+  function travar(){
+    document.querySelectorAll("[contenteditable]").forEach(function(el){el.setAttribute("contenteditable","false");});
+    document.querySelectorAll('[title="Nova publicação"]').forEach(function(el){el.style.display="none";});
+  }
+  travar();
+  new MutationObserver(travar).observe(document.body,{childList:true,subtree:true});
+  escolherFoto=function(){};
+  adicionarNaProximaVazia=function(){};
+  trocarFotoAtual=function(){};
+  removerFotoAtual=function(){};
+  salvar=function(){};
+  salvarAgora=function(){};
+})();
 </script>
 </body>
 </html>
