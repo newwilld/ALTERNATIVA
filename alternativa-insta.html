@@ -267,6 +267,7 @@ function renderizar(){
   definirTexto("nomePerfil", estado.nome);
   definirTexto("bioPerfil", estado.bio);
   definirTexto("linkPerfil", estado.link);
+  definirTexto("numPosts", estado.numeros.publicacoes);
   definirTexto("numSeguidores", estado.numeros.seguidores);
   definirTexto("numSeguindo", estado.numeros.seguindo);
   const foto = estado.fotoPerfil || fotoPadrao;
@@ -297,8 +298,6 @@ function desenharGrade(){
     d.onclick = function(){ if(estado.posts[i].foto) abrirModal(i); else escolherFoto({tipo:"post", indice:i}); };
     grade.appendChild(d);
   });
-  const preenchidos = estado.posts.filter(function(p){ return p.foto; }).length;
-  definirTexto("numPosts", preenchidos > 0 ? String(preenchidos) : estado.numeros.publicacoes);
 }
 const areaDestaques = document.getElementById("destaques");
 function desenharDestaques(){
