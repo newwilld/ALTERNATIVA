@@ -88,6 +88,17 @@ body.fit{overflow:hidden;padding:0;height:100vh}
 #clientes{max-width:1720px;margin:18px auto 0;background:#edf1f6;border-radius:18px;padding:22px;color:#17202b;font-family:Inter,Arial,sans-serif}
 #clientes h2{color:#17202b;text-shadow:none;font-size:22px;margin-bottom:4px}
 #clientes .demo{color:#66758a;font-size:12px;font-weight:400}
+
+#clientes .metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 4px}
+#clientes .metrica{background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(20,40,80,.06);color:#16233a;min-width:0}
+#clientes .metrica small{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:1.2px;color:#5b6b80;white-space:nowrap}
+#clientes .metrica small svg{width:16px;height:16px;flex:none}
+#clientes .metrica b{display:block;font-size:30px;font-weight:800;line-height:1.15;margin-top:6px;color:#16233a;white-space:nowrap}
+#clientes .metrica.verde{background:#eefaf2;border-color:#bfe8cf;box-shadow:0 2px 10px rgba(20,120,60,.08)}
+#clientes .metrica.verde small{color:#1c7a45}
+#clientes .metrica.verde b{color:#128a4c}
+@media(max-width:850px){#clientes .metricas{grid-template-columns:repeat(2,1fr)}#clientes .metrica b{font-size:24px}}
+@media(max-width:420px){#clientes .metricas{grid-template-columns:1fr}}
 #clientes .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px}
 #clientes select,#clientes input[type=search]{background:#fff;border:1px solid #d5dde8;color:#17202b;border-radius:10px;padding:10px 14px;font:600 14px Inter,Arial,sans-serif;box-shadow:0 1px 3px rgba(20,40,70,.06)}
 #clientes input[type=search]{margin-left:auto;min-width:220px;font-weight:400}
@@ -129,6 +140,12 @@ body.fit{overflow:hidden;padding:0;height:100vh}
 </style>
 <section id="clientes">
 <h2>Clientes e Pedidos de Fachadas <span class="demo">dados de demonstração · clique no card para ver o pedido · salvo neste navegador</span></h2>
+<div class="metricas">
+<div class="metrica"><small><svg viewBox="0 0 24 24" fill="none" stroke="#4fc3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M3 13h18"/></svg>TOTAL PROJETOS</small><b id="mTotal">0</b></div>
+<div class="metrica"><small><svg viewBox="0 0 24 24" fill="none" stroke="#ffb02e" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4" stroke-linejoin="round"/></svg>REALIZANDO</small><b id="mRealizando">0</b></div>
+<div class="metrica"><small><svg viewBox="0 0 24 24" fill="#2dff7a"><circle cx="12" cy="12" r="10"/><path d="m8.2 12.6 2.5 2.5 5-5.4" fill="none" stroke="#02170d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ENTREGUE</small><b id="mEntregue">0</b></div>
+<div class="metrica verde"><small><svg viewBox="0 0 24 24" fill="none" stroke="#2dff7a" stroke-width="2.4" stroke-linecap="round"><path d="M12 2.5v19M16.8 6.2c-.9-1.3-2.7-2-4.8-2-2.7 0-4.6 1.4-4.6 3.4 0 4.6 9.7 2.4 9.7 7 0 2.1-2 3.6-5 3.6-2.3 0-4.2-.9-5.1-2.4"/></svg>TOTAL EM VALOR</small><b id="mValor">R$ 0,00</b></div>
+</div>
 <div class="tools">
 <select id="fstatus"><option value="">Status: Todos</option><option>Aguardando</option><option>Aprovado</option><option>Realizando</option><option>Entregue</option></select>
 <select id="ftipo"><option value="">Tipo: Todos</option><option>ACM</option><option>Letra caixa</option><option>Renovação</option><option>Luminoso / Totem</option></select>
@@ -158,7 +175,26 @@ var cards=document.getElementById('cards'),busca=document.getElementById('busca'
 var modal=document.getElementById('modal'),mbox=document.getElementById('modalBox'),atual=-1;
 function save(){try{localStorage.setItem(CK,JSON.stringify(rows))}catch(e){}}
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+
+function parseValor(v){var t=String(v==null?'':v).replace(/[^\d,.-]/g,'');if(!t)return 0;if(t.indexOf(',')>-1){t=t.replace(/\./g,'').replace(',','.')}else{t=t.replace(/\.(?=\d{3}(\D|$))/g,'')}var n=parseFloat(t);return isNaN(n)?0:n}
+function totalDashboard(){
+ var fatPadrao=[42000,51000,58000,64000,72000,86000,78000,91000,98000,104000,112000,118500];
+ var fat=fatPadrao;
+ try{var S=JSON.parse(localStorage.getItem('alternativa.fachadas.mockup.v1'))||{};
+  if(S['d:fat']&&S['d:fat'][0]&&S['d:fat'][0].length)fat=S['d:fat'][0]}catch(e){}
+ return fat.reduce(function(s,v){return s+(parseFloat(v)||0)},0);
+}
+function metricas(){
+ var realizando=0,entregue=0;
+ rows.forEach(function(r){if(r.status==='Realizando')realizando++;if(r.status==='Entregue')entregue++});
+ document.getElementById('mTotal').textContent=rows.length;
+ document.getElementById('mRealizando').textContent=realizando;
+ document.getElementById('mEntregue').textContent=entregue;
+ document.getElementById('mValor').textContent='R$ '+totalDashboard().toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+window.atualizarMetricasClientes=metricas;
 function draw(){
+ metricas();
  var q=busca.value.toLowerCase();
  var html=rows.map(function(r,i){
   if(fs.value&&r.status!==fs.value)return '';
@@ -358,7 +394,7 @@ document.addEventListener('click',e=>{
  if(pb){const k=pb.dataset.ed,cur=D(k).map(a=>a.slice()),out=[];
   for(let i=0;i<cur.length;i++){const r=prompt(CN[k][i]+'\nSepare por vírgula (use ponto para decimais):',cur[i].join(', '));
    if(r===null)return;const a=r.split(',').map(x=>parseFloat(x.trim())).filter(x=>!isNaN(x));out.push(a.length?a:cur[i])}
-  S['d:'+k]=out;sv();render();return}
+  S['d:'+k]=out;sv();render();if(window.atualizarMetricasClientes)window.atualizarMetricasClientes();return}
  const g=e.target.closest('.gz');
  if(g){const i=g.dataset.g,r=prompt('Preenchimento do medidor (0 a 100):',S['g'+i]??GA[i][2]);
   if(r!==null&&!isNaN(parseFloat(r))){S['g'+i]=Math.max(0,Math.min(100,parseFloat(r)));sv();g.querySelector('.gf').style.strokeDasharray=`${94.2*S['g'+i]/100} 94.2`;const q=tip(S['g'+i]);g.querySelectorAll('.gtip,.gtiph').forEach(c=>{c.setAttribute('cx',q[0]);c.setAttribute('cy',q[1])})}}
