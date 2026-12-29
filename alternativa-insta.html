@@ -6,7 +6,7 @@
 <title>Mockup Instagram, Alternativa Comunicação Visual</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1000px 600px at 20% 0%,#ff8a3d 0%,transparent 55%),radial-gradient(900px 700px at 90% 100%,#ff5a00 0%,transparent 50%),linear-gradient(160deg,#1a120c,#2b1708 55%,#120c08);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 12px 20px;color:#fff}
+html{overflow-y:auto;-webkit-overflow-scrolling:touch}body{overflow-y:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1000px 600px at 20% 0%,#ff8a3d 0%,transparent 55%),radial-gradient(900px 700px at 90% 100%,#ff5a00 0%,transparent 50%),linear-gradient(160deg,#1a120c,#2b1708 55%,#120c08);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 12px 20px;color:#fff}
 .titulo{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92;margin-bottom:4px;text-align:center}
 .subtitulo{font-size:13px;opacity:.75;margin-bottom:18px;text-align:center}
 .celular{width:min(412px,100%);background:#fff;color:#111;border-radius:44px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px #333}
@@ -182,7 +182,7 @@ const firebaseConfig = {
   appId: "1:364100535948:web:15441bc1d7c5a6a5371da9",
   measurementId: "G-Z6Q7WH8YXM"
 };
-const TOTAL_POSTS = 12;
+const TOTAL_POSTS = 30;
 const fotoPadrao = document.getElementById("imgPerfil").src;
 function postVazio(){ return {foto:null, legenda:"", curtido:false, curtidas:128, salvo:false}; }
 const estadoPadrao = {
